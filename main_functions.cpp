@@ -571,21 +571,40 @@ void runMenu(player Players[], int numPlayers, fixture Fixtures[],
           }
           else
           {
-            cout << "\nPopped from the shortlist:\n";
-            showCandidateRecord(popped);
+            // Go through the candidates one by one, first one first
+            bool stop = false;
 
-            char answer = 'n';
-            cout << "Sign this player? (y/n): ";
-            cin >> answer;
-
-            if (answer == 'y' || answer == 'Y')
+            while (!stop)
             {
-              int idx = searchForPlayerID(Players, numPlayers, popped.playerid);
+              cout << "\nNext candidate:\n";
+              showCandidateRecord(popped);
 
-              if (idx >= 0)
+              char answer = 'n';
+              cout << "Sign this player? (y = sign, n = skip, q = stop): ";
+              cin >> answer;
+
+              if (answer == 'y' || answer == 'Y')
               {
-                Players[idx].scout_status = "Signed";
-                cout << Players[idx].gamer_tag << " is now Signed.\n";
+                int idx =
+                    searchForPlayerID(Players, numPlayers, popped.playerid);
+
+                if (idx >= 0)
+                {
+                  Players[idx].scout_status = "Signed";
+                  cout << Players[idx].gamer_tag << " is now Signed.\n";
+                }
+              }
+              else if (answer == 'q' || answer == 'Q')
+              {
+                stop = true;
+              }
+
+              // A skipped candidate is out of the shortlist but stays
+              // Unsigned in the players array, so he can be added again
+              if (!stop && !popCandidate(shortlist, popped))
+              {
+                cout << "\nThat was the last candidate.\n";
+                stop = true;
               }
             }
           }
