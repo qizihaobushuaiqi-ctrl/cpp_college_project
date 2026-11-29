@@ -44,6 +44,11 @@ struct Node
   Node *next;
 };
 
+// inline function
+inline bool isPlayerSigned(const player &p) {
+  return p.scout_status == "Signed";
+}
+
 // recursive
 int findBestPlayerIndex(player team[], int n);
 
@@ -63,7 +68,7 @@ void readingFixturesInputFiles(string filename, fixture Fixtures[],
 int searchForPlayerID(const player Players[], int size, int playerID);
 
 // linked list
-Node *findCandidate(Node *head, const string &tag);
+Node *findCandidate(Node *head, const int &id);
 bool addCandidate(Node *&head, const player &p);
 bool popCandidate(Node *&head, player &out);
 void clearList(Node *&head);
